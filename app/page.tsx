@@ -1,65 +1,160 @@
+"use client";
 import Image from "next/image";
+import Header from "./components/Header";
+import { useEffect, useRef } from "react";
 
-export default function Home() {
+
+export default function HomePage() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!scrollRef.current) return;
+    const container = scrollRef.current;
+
+    let animationFrameId: number;
+    let start: number | null = null;
+    const duration = 15000; 
+    const width = container.scrollWidth / 2;
+
+    const animate = (timestamp: number) => {
+      if (!start) start = timestamp;
+      const elapsed = timestamp - start;
+      const progress = (elapsed % duration) / duration;
+      container.style.transform = `translateX(${-progress * width}px)`;
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, []);
+
+  const features = [
+    {
+      title: "Live Exercise Tracking",
+      description: "Track your workout in real-time with AI-powered analytics and feedback.",
+      icon: (
+        <svg
+          className="w-10 h-10 text-indigo-600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 4v16m8-8H4" />
+        </svg>
+      ),
+    },
+    {
+      title: "Automatic Workout Detection",
+      description:
+        "Automatically detect your exercises without needing to manually start the session.",
+      icon: (
+        <svg
+          className="w-10 h-10 text-green-600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      ),
+    },
+    {
+      title: "Detailed Performance Metrics",
+      description:
+        "View your reps, sets, real-time heart rate, blood pressure, and receive form quality scores.",
+      icon: (
+        <svg
+          className="w-10 h-10 text-pink-600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 3h18v18H3z" />
+          <path d="M9 9h6v6H9z" />
+        </svg>
+      ),
+    },
+    {
+      title: "Session Feedback & Reports",
+      description:
+        "Download workout reports and provide feedback with star ratings and comments.",
+      icon: (
+        <svg
+          className="w-10 h-10 text-yellow-600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 21l-3-6h6l-3 6z" />
+          <path d="M12 3v12" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      
+
+      <div className="relative h-[400px] rounded-lg overflow-hidden max-w-screen mx-auto select-none text-black">
+  <Image
+    src="/image.jpg"
+    alt="Background"
+    fill
+    style={{ objectFit: "cover", objectPosition: "50% 50%" }}
+    className="rounded-lg"
+    priority
+  />
+  
+
+</div>
+
+
+      <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-4 pb-16 mt-10">
+        <a href="/dashboard"
+  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
+             bg-gradient-to-r from-blue-600 to-blue-500 text-white font-semibold
+             px-8 py-3 rounded-full shadow-lg
+             hover:from-blue-700 hover:to-blue-600
+             focus:outline-none focus:ring-4 focus:ring-blue-300
+             transition duration-300 ease-in-out tracking-wider"
+>
+  Get Started
+</a>
+
+
+
+        {features.map(({ title, description, icon }) => (
+          <div
+            key={title}
+            className="bg-white rounded-xl p-6 shadow hover:shadow-lg transition cursor-default flex items-start gap-5"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            
+            <div>{icon}</div>
+            <div>
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">{title}</h2>
+              <p className="text-gray-600">{description}</p>
+            </div>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
+
+
